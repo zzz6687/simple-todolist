@@ -1,0 +1,36 @@
+<main class="todo-app">
+  <header class="header">
+    <h1>My Tasks</h1>
+  </header>
+
+  <section class="tasks">
+    <ul>
+      <li
+        *ngFor="let todoItem of todoList; let i = index"
+        [ngClass]="{ completed: todoItem.completed }"
+      >
+        <label class="task">
+          <input
+            type="checkbox"
+            (change)="taskCompleted(i)"
+            [checked]="todoItem.completed"
+          />
+          <span>{{ todoItem.task }}</span>
+        </label>
+        <button class="delete-btn" (click)="deleteTask(todoItem.id)">✕</button>
+      </li>
+    </ul>
+    <p *ngIf="todoList.length === 0" class="empty">No tasks yet 🎉</p>
+  </section>
+
+  <div class="fab" (click)="showInput = !showInput">＋</div>
+
+  <div class="add-task" *ngIf="showInput">
+    <input
+      [(ngModel)]="newTask"
+      placeholder="Enter a task..."
+      (keyup.enter)="addTask()"
+    />
+    <button (click)="addTask()">Add</button>
+  </div>
+</main>
